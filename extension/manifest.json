@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "LinkedIn Video Downloader – MP4 Saver",
+  "version": "4.0.16",
+  "description": "Download LinkedIn videos, images and post text from visible feed posts. Save one item or a media tab. Try 3 downloads free.",
+  "permissions": [
+    "downloads",
+    "activeTab",
+    "storage",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://api.github.com/*",
+    "https://auth.serp.co/*",
+    "https://linkedin.com/*",
+    "https://*.linkedin.com/*",
+    "https://media.licdn.com/*",
+    "https://*.media.licdn.com/*",
+    "https://dms.licdn.com/*",
+    "https://*.dms.licdn.com/*"
+  ],
+  "background": {
+    "service_worker": "background-enhanced.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://linkedin.com/*",
+        "https://*.linkedin.com/*"
+      ],
+      "js": [
+        "site-config.js",
+        "logger.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "LinkedIn Video Downloader – MP4 Saver"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self';"
+  }
+}
